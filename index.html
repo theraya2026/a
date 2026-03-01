@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Playbook Test</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2.75rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+  main {
+    flex-grow: 1;
+    max-width: 700px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 12px;
+    color: #333;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+  main h2 {
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: #4a007e;
+  }
+  main p.lead {
+    font-size: 1.15rem;
+    color: #666;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: .25rem;
+    color: #4a007e;
+  }
+  input[type="text"],
+  input[type="email"] {
+    padding: .75rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 8px rgba(118,75,162,.6);
+  }
+  button {
+    margin-top: 1rem;
+    background: #764ba2;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    padding: 0.9rem 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover,
+  button:focus {
+    background: #5d3689;
+    outline: none;
+  }
+
+  .success-message {
+    text-align: center;
+    padding: 1rem 1.25rem;
+    background: #e6f4ea;
+    border: 2px solid #2f8f53;
+    color: #2f8f53;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #ddd;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 480px){
+    main {
+      margin: 1rem;
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Playbook Test</h1>
+</header>
+<main>
+  <h2>Unlock the Power of AI Today</h2>
+  <p class="lead">Join thousands of innovators who are leveraging our AI Playbook to transform their business. Enter your details below to get instant access to exclusive AI insights, strategies, and tools.</p>
+  <form id="leadForm" novalidate>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required minlength="2" autocomplete="name" />
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+    <button type="submit" aria-label="Get Instant Access to AI Playbook">Get Instant Access</button>
+    <div class="success-message" id="successMessage" role="alert" aria-live="polite">
+      Thank you for joining! Check your inbox for your AI Playbook.
+    </div>
+  </form>
+</main>
+<footer>
+  &copy; 2024 AI Playbook Test — All rights reserved.
+</footer>
+<script>
+  (function(){
+    const form = document.getElementById('leadForm');
+    const successMessage = document.getElementById('successMessage');
+
+    function validateEmail(email) {
+      // Basic email regex
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      successMessage.style.display = 'none';
+
+      const nameInput = form.name;
+      const emailInput = form.email;
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if(name.length < 2) {
+        alert('Please enter your full name (at least 2 characters).');
+        nameInput.focus();
+        return;
+      }
+      if(!validateEmail(email)) {
+        alert('Please enter a valid email address.');
+        emailInput.focus();
+        return;
+      }
+
+      // Simulate success submission
+      form.querySelector('button').disabled = true;
+      form.querySelector('button').textContent = 'Submitting...';
+
+      // Simulate server response with setTimeout
+      setTimeout(() => {
+        form.reset();
+        successMessage.style.display = 'block';
+        form.querySelector('button').disabled = false;
+        form.querySelector('button').textContent = 'Get Instant Access';
+
+        // Optionally: focus name input after success
+        nameInput.focus();
+      }, 1500);
+
+    });
+  })();
+</script>
+</body>
+</html>
